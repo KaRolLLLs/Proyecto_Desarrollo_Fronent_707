@@ -1,15 +1,28 @@
+FROM golang:1.25-alpine AS gost-builder
+
+ARG GOST_VERSION=v3.2.5
+RUN CGO_ENABLED=0 go install github.com/go-gost/gost/cmd/gost@${GOST_VERSION}
+
 FROM php:8.4-apache
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 ENV PORT=10000
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        unzip libcurl4-openssl-dev libxml2-dev libzip-dev libonig-dev \
+        ca-certificates curl unzip libcurl4-openssl-dev libxml2-dev libzip-dev libonig-dev \
+    && install -d -m 0755 /usr/share/keyrings \
+    && . /etc/os-release \
+    && curl -fsSL "https://pkgs.tailscale.com/stable/debian/${VERSION_CODENAME}.noarmor.gpg" \
+        -o /usr/share/keyrings/tailscale-archive-keyring.gpg \
+    && printf 'deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/debian %s main\n' \
+        "$VERSION_CODENAME" > /etc/apt/sources.list.d/tailscale.list \
+    && apt-get update && apt-get install -y --no-install-recommends tailscale \
     && docker-php-ext-install -j"$(nproc)" bcmath curl mbstring opcache pcntl pdo_mysql xml zip \
     && a2enmod rewrite proxy proxy_http proxy_wstunnel headers \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY --from=gost-builder /go/bin/gost /usr/local/bin/gost
 
 WORKDIR /var/www/html
 
