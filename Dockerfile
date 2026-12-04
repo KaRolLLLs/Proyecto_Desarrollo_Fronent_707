@@ -1,7 +1,8 @@
 FROM golang:1.25-alpine AS gost-builder
 
 ARG GOST_VERSION=v3.2.5
-RUN CGO_ENABLED=0 go install github.com/go-gost/gost/cmd/gost@${GOST_VERSION}
+RUN apk add --no-cache git \
+    && CGO_ENABLED=0 go install github.com/go-gost/gost/cmd/gost@${GOST_VERSION}
 
 FROM php:8.4-apache
 
