@@ -1,0 +1,43 @@
+SIGDI — versión inicial integrada (desarrollo local)
+
+Se conserva tu backend Laravel y la base sistema_ingles. No importes el SQL de nuevo si ya tienes datos.
+No se incluyen credenciales, datos de alumnos, .env ni copias de la base.
+
+1. Inicia MySQL en XAMPP. Abre una terminal en tu Laravel existente (carpeta artisan).
+   php artisan serve --host=0.0.0.0 --port=8000
+   Prueba http://127.0.0.1:8000/api/ping en el navegador.
+2. WEB: abre SIGDI-Web en VS Code. Ejecuta npm install y npm run dev.
+   Abre http://127.0.0.1:5173. Vite redirige /api al servidor Laravel local.
+3. TIEMPO REAL WEB: en otra terminal de Laravel ejecuta
+   php artisan reverb:start --host=127.0.0.1 --port=8080
+   Mantén ese servidor activo. Los cambios hechos por Laravel se notifican por WebSocket
+   a los módulos abiertos; no se consulta la lista cada 15 segundos. El canal requiere JWT.
+4. ANDROID: abre SIGDIApp (carpeta con settings.gradle.kts) en Android Studio.
+   Sincroniza Gradle. Se reutilizan las versiones de tu proyecto AlumnosApp (AGP 9.3.3, SDK 37).
+   En el emulador utiliza http://10.0.2.2:8000/api/.
+   En un teléfono físico ejecuta ipconfig en Windows y usa http://IPV4_DE_TU_PC:8000/api/.
+   Conecta ambos dispositivos a una red privada de confianza. Si hace falta, permite el puerto 8000
+   en el firewall solo para redes privadas; no desactives el firewall. Prueba /api/ping desde el teléfono.
+   Ejecuta la app. Introduce la dirección base, el correo y la contraseña de una cuenta existente.
+5. PRUEBA: con una cuenta administrativa, abre Cursos en ambas aplicaciones. Crea o modifica
+   un curso de prueba en web. En móvil pulsa Actualizar o espera el siguiente ciclo de 15 segundos
+   con la pantalla abierta. Repite en sentido inverso. Usa una base de pruebas si es posible.
+
+Alcance: login JWT, listado, búsqueda web, detalle y formularios de cursos, periodos, estudiantes,
+docentes, grupos, matrículas y solicitudes; consulta de tipos de solicitud, notificaciones, mis
+calificaciones y mis asistencias. Acciones de activar periodo, desactivar curso, cambiar estado de
+matrícula/solicitud y marcar notificaciones leídas. Horarios se capturan como arreglo JSON, p. ej.
+[{"dia_semana":1,"hora_inicio":"08:00","hora_fin":"09:00"}]. Los identificadores de relaciones
+se consultan en los detalles de los registros. No se implementa todavía la captura docente de
+asistencias/calificaciones ni push, adjuntos o recuperación de contraseña. El dashboard web usa
+el endpoint real; Android tiene menú de módulos. No hay eliminación de estudiantes/docentes/periodos.
+Android usa Java/XML, ViewBinding, RecyclerView, Adapter, ViewModel, LiveData y HttpURLConnection
+(en lugar de Retrofit). Los tokens permanecen en memoria; vuelve a iniciar sesión si expiran.
+
+Seguridad: los menús según rol son una ayuda visual, no autorización real. Las rutas del backend
+revisado usan auth:api; debes comprobar y reforzar las políticas por rol y registro en Laravel
+antes de exponerlo. HTTP sin cifrar se habilita únicamente para estas pruebas locales; no utilizar
+credenciales reales en redes públicas. Para producción usa HTTPS y restringe cleartext.
+
+Validación: frontend compilado con npm run build; API y Reverb deben ejecutarse localmente.
+No se ha compilado el APK. Los proyectos son código fuente, no APK.

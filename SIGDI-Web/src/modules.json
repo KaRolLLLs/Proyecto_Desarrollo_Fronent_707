@@ -1,0 +1,485 @@
+[
+  {
+    "key": "cursos",
+    "label": "Cursos",
+    "id": "id_curso",
+    "fields": [
+      {
+        "key": "nombre",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "nivel_mcer",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "descripcion",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "id_curso_prerrequisito",
+        "type": "number",
+        "required": false,
+        "mode": "both"
+      }
+    ],
+    "edit": true,
+    "delete": true,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente"
+    ],
+    "actions": [
+      {
+        "label": "Revisar curso",
+        "suffix": "revisar",
+        "fields": [
+          {
+            "key": "estado",
+            "type": "select",
+            "options": [
+              "aprobado",
+              "rechazado"
+            ],
+            "required": true,
+            "mode": "both"
+          },
+          {
+            "key": "comentario",
+            "type": "textarea",
+            "required": false,
+            "mode": "both"
+          }
+        ]
+      }
+    ],
+    "path": "cursos"
+  },
+  {
+    "key": "periodos",
+    "label": "Periodos escolares",
+    "id": "id_periodo",
+    "fields": [
+      {
+        "key": "nombre",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "fecha_inicio",
+        "type": "date",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "fecha_fin",
+        "type": "date",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "activo",
+        "type": "bool",
+        "required": false,
+        "mode": "both"
+      }
+    ],
+    "edit": true,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador"
+    ],
+    "actions": [
+      {
+        "label": "Activar",
+        "suffix": "activar",
+        "fields": []
+      }
+    ],
+    "path": "periodos"
+  },
+  {
+    "key": "estudiantes",
+    "label": "Estudiantes",
+    "id": "id_estudiante",
+    "fields": [
+      {
+        "key": "nombre",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "correo",
+        "type": "email",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "contrasena",
+        "type": "password",
+        "required": true,
+        "mode": "create"
+      },
+      {
+        "key": "codigo_institucional",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "nivel_actual",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "carrera",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "estado",
+        "type": "bool",
+        "required": false,
+        "mode": "edit"
+      }
+    ],
+    "edit": true,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador"
+    ],
+    "actions": [],
+    "path": "estudiantes"
+  },
+  {
+    "key": "docentes",
+    "label": "Docentes",
+    "id": "id_docente",
+    "fields": [
+      {
+        "key": "nombre",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "correo",
+        "type": "email",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "contrasena",
+        "type": "password",
+        "required": true,
+        "mode": "create"
+      },
+      {
+        "key": "especialidad",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "certificaciones",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "estado",
+        "type": "bool",
+        "required": false,
+        "mode": "edit"
+      }
+    ],
+    "edit": true,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador"
+    ],
+    "actions": [],
+    "path": "docentes"
+  },
+  {
+    "key": "grupos",
+    "label": "Grupos y horarios",
+    "id": "id_grupo",
+    "fields": [
+      {
+        "key": "id_curso",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "id_periodo",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "id_docente",
+        "type": "number",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "clave",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "aula",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "cupo_max",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "horarios",
+        "type": "json",
+        "required": false,
+        "mode": "both"
+      }
+    ],
+    "edit": true,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente"
+    ],
+    "actions": [],
+    "path": "grupos"
+  },
+  {
+    "key": "matriculas",
+    "label": "Matrículas",
+    "id": "id_matricula",
+    "fields": [
+      {
+        "key": "id_estudiante",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "id_grupo",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      }
+    ],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente"
+    ],
+    "actions": [
+      {
+        "label": "Cambiar estado",
+        "suffix": "estado",
+        "fields": [
+          {
+            "key": "estado",
+            "type": "activa|baja|aprobada|reprobada",
+            "required": true,
+            "mode": "both"
+          }
+        ]
+      },
+      {
+        "label": "Dar de baja",
+        "suffix": "dar-de-baja",
+        "fields": []
+      }
+    ],
+    "path": "matriculas"
+  },
+  {
+    "key": "solicitudes",
+    "label": "Solicitudes",
+    "id": "id_solicitud",
+    "fields": [
+      {
+        "key": "id_tipo_solicitud",
+        "type": "number",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "id_grupo",
+        "type": "number",
+        "required": false,
+        "mode": "both"
+      },
+      {
+        "key": "asunto",
+        "type": "text",
+        "required": true,
+        "mode": "both"
+      },
+      {
+        "key": "descripcion",
+        "type": "text",
+        "required": false,
+        "mode": "both"
+      }
+    ],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente",
+      "estudiante"
+    ],
+    "actions": [
+      {
+        "label": "Atender",
+        "suffix": "atender",
+        "fields": [
+          {
+            "key": "estado",
+            "type": "pendiente|en_revision|aprobado|rechazado|completado",
+            "required": true,
+            "mode": "both"
+          }
+        ]
+      }
+    ],
+    "path": "solicitudes"
+  },
+  {
+    "key": "tipos",
+    "label": "Tipos de solicitud",
+    "id": "id_tipo_solicitud",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente",
+      "estudiante"
+    ],
+    "actions": [],
+    "path": "solicitudes/tipos"
+  },
+  {
+    "key": "notificaciones",
+    "label": "Notificaciones",
+    "id": "id_notificacion",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente",
+      "estudiante"
+    ],
+    "actions": [
+      {
+        "label": "Marcar leída",
+        "suffix": "leer",
+        "fields": []
+      }
+    ],
+    "path": "notificaciones"
+  },
+  {
+    "key": "catalogo",
+    "label": "Catálogo de cursos",
+    "id": "id_grupo",
+    "responseKey": "grupos",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "estudiante"
+    ],
+    "actions": [],
+    "path": "grupos?estado=abierto",
+    "realtimeChannels": [
+      "grupos",
+      "solicitudes",
+      "matriculas",
+      "cursos"
+    ]
+  },
+  {
+    "key": "docencia",
+    "label": "Asistencia y calificaciones",
+    "id": "id_grupo",
+    "responseKey": "grupos",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "administrador",
+      "coordinador",
+      "docente"
+    ],
+    "actions": [],
+    "path": "grupos",
+    "realtimeChannels": [
+      "grupos",
+      "matriculas",
+      "calificaciones"
+    ]
+  },
+  {
+    "key": "calificaciones",
+    "label": "Mis calificaciones",
+    "id": "id_calificacion",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "estudiante"
+    ],
+    "actions": [],
+    "path": "academico/mis-calificaciones"
+  },
+  {
+    "key": "mis_asistencias",
+    "label": "Mis asistencias",
+    "id": "id_matricula",
+    "responseKey": "matriculas",
+    "fields": [],
+    "edit": false,
+    "delete": false,
+    "roles": [
+      "estudiante"
+    ],
+    "actions": [],
+    "path": "academico/mis-asistencias",
+    "realtimeChannels": [
+      "matriculas"
+    ]
+  }
+]
