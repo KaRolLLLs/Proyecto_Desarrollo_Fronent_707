@@ -116,8 +116,12 @@ if ! wait_for_mysql_greeting; then
     exit 1
 fi
 
-php artisan reverb:start --host=127.0.0.1 --port=8080 &
-reverb_pid=$!
+start_reverb() {
+    php artisan reverb:start --host=127.0.0.1 --port=8080 &
+    reverb_pid=$!
+}
+
+start_reverb
 
 if ! wait_for_tcp_port "Laravel Reverb" 8080 "$reverb_pid"; then
     exit 1
@@ -131,7 +135,7 @@ if ! wait_for_tcp_port "Apache" "$PORT" "$apache_pid"; then
 fi
 
 while :; do
-    for service in "Apache:$apache_pid" "Laravel Reverb:$reverb_pid" "GOST:$gost_pid" "Tailscale:$tailscale_pid"; do
+    for service in "Apache:$apache_pid" "GOST:$gost_pid" "Tailscale:$tailscale_pid"; do
         service_name=${service%%:*}
         service_pid=${service#*:}
         if ! kill -0 "$service_pid" 2>/dev/null; then
@@ -139,5 +143,17 @@ while :; do
             exit 1
         fi
     done
+
+    if ! kill -0 "$reverb_pid" 2>/dev/null; then
+        reverb_status=0
+        wait "$reverb_pid" || reverb_status=$?
+        echo "Laravel Reverb exited with status $reverb_status; restarting it" >&2
+        start_reverb
+        if ! wait_for_tcp_port "Laravel Reverb" 8080 "$reverb_pid"; then
+            echo "Laravel Reverb failed to restart; shutting down the container" >&2
+            exit 1
+        fi
+    fi
+
     sleep 2
 done
