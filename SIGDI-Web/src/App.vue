@@ -12,6 +12,7 @@ import TeachingWorkspace from './components/TeachingWorkspace.vue';
 import { createRealtimeConnection } from './realtime';
 
 const token = ref('');
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 const user = ref(null);
 const error = ref('');
 const busy = ref(false);
@@ -57,7 +58,7 @@ const visible = computed(() => rows.value.filter((row) =>
 ));
 
 async function api(path, method = 'GET', body) {
-  const response = await fetch(`/api/${path}`, {
+  const response = await fetch(`${apiBaseUrl}/api/${path}`, {
     method,
     headers: {
       Accept: 'application/json',
@@ -71,7 +72,7 @@ async function api(path, method = 'GET', body) {
   try {
     data = await response.json();
   } catch {
-    throw Error('Respuesta no JSON. Comprueba Laravel y el puerto 8000.');
+    throw Error('Respuesta no JSON. Comprueba que la API de Laravel esté disponible.');
   }
 
   if (!response.ok || data.status === 'error') {
