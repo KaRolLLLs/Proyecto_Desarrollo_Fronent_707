@@ -55,12 +55,12 @@ wait_for_tcp_port() {
     return 1
 }
 
-wait_for_mysql_greeting() {
+wait_for_mysql_connection() {
     attempt=0
 
     while [ "$attempt" -lt 15 ]; do
-        if php -r '$socket = @stream_socket_client("tcp://127.0.0.1:3307", $errno, $error, 2); if ($socket === false) { exit(1); } stream_set_timeout($socket, 2); $greeting = fread($socket, 1); fclose($socket); exit($greeting === false || $greeting === "" ? 1 : 0);'; then
-            echo "MySQL greeting received through Tailscale and GOST"
+        if php -r '$dsn = "mysql:host=127.0.0.1;port=3307;dbname=" . getenv("DB_DATABASE") . ";charset=utf8mb4"; try { new PDO($dsn, getenv("DB_USERNAME"), getenv("DB_PASSWORD"), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 2]); } catch (Throwable $e) { exit(1); }'; then
+            echo "Authenticated MySQL connection established through Tailscale and GOST"
             return 0
         fi
         if ! kill -0 "$gost_pid" 2>/dev/null; then
@@ -75,7 +75,7 @@ wait_for_mysql_greeting() {
         sleep 1
     done
 
-    echo "Timed out waiting for a MySQL greeting through the Tailscale/GOST tunnel" >&2
+    echo "Timed out waiting for an authenticated MySQL connection through the Tailscale/GOST tunnel" >&2
     return 1
 }
 
@@ -112,7 +112,7 @@ gost -L=tcp://127.0.0.1:3307/100.69.214.94:3306 \
     -F=socks5://127.0.0.1:1055 &
 gost_pid=$!
 
-if ! wait_for_mysql_greeting; then
+if ! wait_for_mysql_connection; then
     exit 1
 fi
 
