@@ -2,7 +2,10 @@ FROM golang:1.25-alpine AS gost-builder
 
 ARG GOST_VERSION=v3.2.5
 RUN apk add --no-cache git \
-    && CGO_ENABLED=0 go install github.com/go-gost/gost/cmd/gost@${GOST_VERSION}
+    && git clone --depth 1 --branch ${GOST_VERSION} https://github.com/go-gost/gost.git /tmp/gost \
+    && cd /tmp/gost \
+    && CGO_ENABLED=0 go build -o /go/bin/gost ./cmd/gost \
+    && rm -rf /tmp/gost
 
 FROM php:8.4-apache
 
